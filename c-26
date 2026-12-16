@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student
+{
+    int rollno;
+    char name[30];
+    float mark;
+};
+
+int main()
+{
+    struct Student *p;
+    int n, i;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    if(n <= 0)
+        return 1;
+
+    p = malloc(n * sizeof(struct Student));
+
+    if(p == NULL)
+        return 1;
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter roll number, name and mark:\n");
+
+        scanf("%d %29s %f",
+              &(p+i)->rollno,
+              (p+i)->name,
+              &(p+i)->mark);
+    }
+
+    printf("\nStudent Details:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Roll Number = %d\n", (p+i)->rollno);
+        printf("Name = %s\n", (p+i)->name);
+        printf("Mark = %.2f\n", (p+i)->mark);
+    }
+
+    free(p);
+
+    return 0;
+}
