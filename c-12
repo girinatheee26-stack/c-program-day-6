@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    char *start, *end;
+    int len = 0, flag = 1;
+
+    printf("Enter a string: ");
+    scanf("%99s", str);
+
+    start = str;
+
+    while(*(start + len) != '\0')
+        len++;
+
+    end = start + len - 1;
+
+    while(start < end)
+    {
+        if(*start != *end)
+        {
+            flag = 0;
+            break;
+        }
+
+        start++;
+        end--;
+    }
+
+    if(flag == 1)
+        printf("Palindrome string");
+    else
+        printf("Not a palindrome string");
+
+    return 0;
+}
