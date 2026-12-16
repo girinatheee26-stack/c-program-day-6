@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+struct Student
+{
+    char name[30];
+    int m1, m2, m3;
+};
+
+void calculate(struct Student *p)
+{
+    int total;
+    float avg;
+
+    total = p->m1 + p->m2 + p->m3;
+    avg = total / 3.0;
+
+    printf("Total Marks = %d\n", total);
+    printf("Average Marks = %.2f\n", avg);
+}
+
+int main()
+{
+    struct Student s;
+
+    printf("Enter student name: ");
+    scanf("%29s", s.name);
+
+    printf("Enter three subject marks:\n");
+    scanf("%d%d%d", &s.m1, &s.m2, &s.m3);
+
+    printf("Student Name = %s\n", s.name);
+
+    calculate(&s);
+
+    return 0;
+}
