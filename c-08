@@ -1,0 +1,18 @@
+#include <stdio.h>
+#include <stddef.h>
+
+int main()
+{
+    int a[5] = {10, 20, 30, 40, 50};
+    int *p1, *p2;
+    ptrdiff_t count;
+
+    p1 = &a[1];
+    p2 = &a[4];
+
+    count = p2 - p1;
+
+    printf("Number of elements between pointers = %td\n", count);
+
+    return 0;
+}
